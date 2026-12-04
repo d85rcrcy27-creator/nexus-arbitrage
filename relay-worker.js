@@ -29,7 +29,12 @@ export default {
       return new Response('method not allowed', { status: 405 });
     }
 
-    if (env.RELAY_TOKEN && request.headers.get('x-relay-token') !== env.RELAY_TOKEN) {
+    // Fail closed: an absent Worker secret must never disable relay authentication.
+    if (typeof env.RELAY_TOKEN !== 'string' || env.RELAY_TOKEN.length === 0) {
+      return new Response('relay authentication is not configured', { status: 503 });
+    }
+
+    if (request.headers.get('x-relay-token') !== env.RELAY_TOKEN) {
       return new Response('forbidden', { status: 403 });
     }
 
