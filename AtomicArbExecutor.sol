@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: MIT or other
 pragma solidity ^0.8.24;
 
 // TEMPLATE. Deploy and audit it yourself before it touches real money.
